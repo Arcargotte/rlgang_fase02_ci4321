@@ -4,7 +4,7 @@ import './style.css';
 import { mat3, mat4, vec3 } from 'gl-matrix';
 import { ATTRIB, createFixedFunction, LIGHTING, TEXTURE_2D, TEXTURE_UNIT } from './vendor/ff/ff';
 import bushUrl from './textures/bush.png';
-import fontUrl from './font/Font1.png';
+import fontUrl from './font/Arcade1.png';
 import {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,
@@ -61,10 +61,9 @@ function initAudioOnUserInteraction(): void {
 initAudioOnUserInteraction();
 
 
-
 // Probar el Font Mapping
 
-import rawFontMap from './font/Font.json';
+import rawFontMap from './font/Arcade.json';
 
 export interface GlyphRect {
   x: number;
@@ -170,7 +169,7 @@ function setupScene(ff: FF): void {
 const POWER_LEVEL_ON  : readonly [number, number, number, number] = [1, 31 / 255, 31 / 255, 1];
 const POWER_LEVEL_OFF : readonly [number, number, number, number] = [155 / 255, 53 / 255, 53 / 255, 1];
 
-const root = new TreeNode('root', 'concept', {scale : [0.6,0.6,0.6], rotation : [0, 0, 0], translation : [0,-1,-2]});
+const root = new TreeNode('root', 'concept', {scale : [0.6,0.6,0.6], rotation : [0, 0, 0], translation : [0,0,0]});
 
 const floor = root.addChild('floor', 'object', { color: [0.90, 0.90, 0.90, 1],
   dimensions: [24, 0.2, 48], rotation: [0, 0, 0], scale: [1, 1, 1], translation: [0,-0.2,0], position: [0,0,0]}, 
@@ -274,7 +273,7 @@ const G = 10;
 
 const state = { angle: 0, colorIndex: 0, rotating: true, 
                 moving_x: false, moving_mx: false, moving_y: false, moving_my: false,
-                tank_body_angle: 0, dir_x: -1, dir_z: 0,
+                tank_body_angle: 0, dir_x: 1, dir_z: 0,
                 shoot_xz_angle: 0, cannon_xz_angle: 0, dir_cannon_x: 0, dir_cannon_z: 1,
                 tank_x_position: 0, power_state: [true,false,false],
                 rotating_cannon_y: false, rotating_cannon_my : false, rotating_cannon_x : false, 
@@ -284,6 +283,7 @@ const state = { angle: 0, colorIndex: 0, rotating: true,
                 just_shot: false, proyectile_shot: false, proyectile_x: 0, proyectile_z: 0, proyectile_y: 0, 
                 fire_power_index : 0, fire_powers : [7, 10, 15], 
                 moving_camera_x: false, moving_camera_mx: false,
+                score: 0,
               };
 
 const keysDown = new Set<string>();
@@ -335,8 +335,6 @@ function processInput(): void {
     state.fire_power_index = 2;
   }
 
-
-
   if(isJustPressed('KeyF')){
     state.fire_power_index = (state.fire_power_index + 1) % 3;
     state.power_state = POWER_LEVEL_STATES[state.fire_power_index];
@@ -386,9 +384,6 @@ function processInput(): void {
   state.rotating_cannon_x = isHeld('ArrowLeft');
   state.rotating_cannon_mx = isHeld('ArrowRight');
 
-
-
-
   keysLastFrame.clear();
   keysDown.forEach((key) => keysLastFrame.add(key));
 }
@@ -405,11 +400,19 @@ function update(dt: number): void {
   if(state.moving_x){
     tank.data.translation[2] -= 3 * state.dir_x * dt;
     tank.data.translation[0] -= 3 * state.dir_z * dt;
+
+    // Si es tercera persona
+    // root.data.translation[2] += 3 * root.data.scale[2] * state.dir_x * dt;
+    // root.data.translation[0] += 3 * root.data.scale[0] * state.dir_z * dt;
   }
 
   if(state.moving_mx){
     tank.data.translation[2] += 3 * state.dir_x * dt;
     tank.data.translation[0] += 3 * state.dir_z * dt;
+
+    // Si es tercera persona
+    // root.data.translation[2] -= 3 * root.data.scale[2] * state.dir_x * dt;
+    // root.data.translation[0] -= 3 * root.data.scale[0] * state.dir_z * dt;
   }
 
   if(state.moving_y){
@@ -447,7 +450,6 @@ function update(dt: number): void {
     state.dir_cannon_x = Math.sin(state.cannon_xz_angle);
     state.dir_cannon_z = Math.cos(state.cannon_xz_angle);
   }
-
 
   if(state.rotating_cannon_y && - Math.PI / 2 + (5 / 180) * Math.PI <= tank_turret.data.rotation[0] && tank_turret.data.rotation[0] <= 0){
     tank_turret.data.rotation[0] += state.rotation_angular_velocity * (Math.PI * dt);
@@ -500,8 +502,10 @@ function update(dt: number): void {
         state.proyectile_x = 0;
         state.proyectile_y = 0;
         state.proyectile_z = 0;
+        state.score += 1;
         alien_dying_audio.play();
       }
+
     }
   }
 }
@@ -632,7 +636,9 @@ var proyectile_model = mat4.create();
 const quad_model = mat4.create();
 const ui_model = mat4.create();
 
-const sceneView = mat4.lookAt(mat4.create(), [0, 2, 8], [0, 0, 0], [0, 1, 0]);
+const view_model = mat4.create();
+var sceneView = mat4.lookAt(view_model, [0, 5, 10], [0, 0, 0], [0, 1, 0]);
+
 const sceneProjection = mat4.perspective(
   mat4.create(),
   Math.PI / 4,
@@ -652,6 +658,54 @@ const uiProjection = mat4.ortho(
   1
 );
 
+const background_model = mat4.create();
+
+function writeSentence(gl: WebGL2RenderingContext, ff: FF, fontVao: WebGLVertexArrayObject, quadVao: WebGLVertexArrayObject,
+  fontVertices: WebGLBuffer, init_x : number, init_y : number, sentence: string, font_size: number, gap: number, 
+  color: [number, number, number, number], padding: number, background_color: [number, number, number, number]){
+  
+
+  ff.disable(TEXTURE_2D);
+  const len = sentence.length;
+
+  const quad_x = 2 * padding + len * (font_size + gap) - gap;
+  const quad_y = 2 * padding + font_size;
+
+  ff.setMaterial({ ambient: background_color, diffuse: background_color, emissive: [0.2, 0.2, 0.2, 1] });
+  mat4.fromTranslation(background_model, [init_x - font_size / 2 + (len * (gap + font_size) - gap) / 2, init_y, 0]);
+  mat4.scale(background_model, background_model, [quad_x, quad_y, 1]);
+
+  gl.bindVertexArray(quadVao);
+  ff.setModelMatrix(background_model);
+  ff.setNormalMatrix(mat3.normalFromMat4(normalMatrix, background_model));
+  ff.drawElements(gl.TRIANGLES, QUAD_INDICES.length, gl.UNSIGNED_SHORT, 0);
+
+
+  ff.enable(TEXTURE_2D);
+  ff.setMaterial({
+    ambient: color,
+    diffuse: color,
+    emissive: [0.1, 0.1, 0.1, 1],
+  });
+  for (const letter of sentence) {
+    
+    mat4.fromTranslation(ui_model, [(letter == 'l' || letter == 'i') ? init_x - font_size / 4: init_x, init_y, 0]);
+    if(letter == 'l' || letter == 'i'){
+      init_x += font_size / 2 + gap;
+      mat4.scale(ui_model, ui_model, [font_size / 2, font_size, 1]);
+    } else {
+      mat4.scale(ui_model, ui_model, [font_size, font_size, 1]);
+      init_x += font_size + gap;
+    }
+
+    gl.bindVertexArray(fontVao);
+    defineVertices(gl, fontVertices, letter);
+    ff.setModelMatrix(ui_model);
+    ff.setNormalMatrix(mat3.normalFromMat4(normalMatrix, ui_model));
+    ff.drawElements(gl.TRIANGLES, QUAD_INDICES.length, gl.UNSIGNED_SHORT, 0);
+
+  }
+}
 
 
 function render(gl: WebGL2RenderingContext, ff: FF, 
@@ -666,11 +720,20 @@ function render(gl: WebGL2RenderingContext, ff: FF,
   fontTexture: WebGLTexture
 ): void {
   
+  // sceneView = mat4.lookAt(view_model, [-3, 12, -1], [-3, 0, -1], [0, 0, -1]);
+
+  mat4.lookAt(
+    view_model,
+    [tank.data.translation[0] * root.data.scale[0] + Math.sin(state.tank_body_angle) * 8, 3, tank.data.translation[2] * root.data.scale[2] + Math.cos(state.tank_body_angle) * 8],
+    [tank.data.translation[0] * root.data.scale[0], 0, tank.data.translation[2] * root.data.scale[2]], 
+    [0, 1, 0] 
+  );
+
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);
   // gl.disable(gl.BLEND);
   ff.enable(LIGHTING);
-  ff.setViewMatrix(sceneView);
+  ff.setViewMatrix(view_model);
   ff.setProjectionMatrix(sceneProjection);
 
 
@@ -835,10 +898,6 @@ function render(gl: WebGL2RenderingContext, ff: FF,
     mat4.fromTranslation(translation, [root.data.translation[0], root.data.translation[1], root.data.translation[2]]);
     mat4.multiply(quad_model, translation, quad_model);
 
-    // gl.bindVertexArray(fontVao);
-    // defineVertices(gl, fontVertices, 'B');
-    // ff.drawElements(gl.TRIANGLES, QUAD_INDICES.length, gl.UNSIGNED_SHORT, 0);
-
     ff.setModelMatrix(quad_model);
     ff.setNormalMatrix(mat3.normalFromMat4(normalMatrix, quad_model));
     ff.drawElements(gl.TRIANGLES, QUAD_INDICES.length, gl.UNSIGNED_SHORT, 0);
@@ -852,23 +911,13 @@ function render(gl: WebGL2RenderingContext, ff: FF,
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   ff.setViewMatrix(uiView);
   ff.setProjectionMatrix(uiProjection);
-  
-  mat4.fromTranslation(ui_model, [20, 745, 0]);
-  mat4.scale(ui_model, ui_model, [25, 25, 1]);
 
   // Dibujar en la UI
   gl.bindTexture(gl.TEXTURE_2D, fontTexture);
-  ff.setMaterial({
-    ambient: [1, 0, 0, 1],
-    diffuse: [1, 0, 0, 1],
-    emissive: [0, 0, 0, 1],
-  });
 
-  gl.bindVertexArray(fontVao);
-  defineVertices(gl, fontVertices, 'B');
-  ff.setModelMatrix(ui_model);
-  ff.setNormalMatrix(mat3.normalFromMat4(normalMatrix, ui_model));
-  ff.drawElements(gl.TRIANGLES, QUAD_INDICES.length, gl.UNSIGNED_SHORT, 0);
+
+  writeSentence(gl, ff, fontVao, quadVAO, fontVertices, 30, 745, "FREE VIEW", 14, 2, [0, 1, 0, 1], 5, [1, 1, 1, 1]);
+  writeSentence(gl, ff, fontVao, quadVAO, fontVertices, 512, 745, "SCORE " + state.score.toString() , 14, 2, [0, 1, 0, 1], 5, [1, 1, 1, 1]);
 
   ff.disable(TEXTURE_2D);
   gl.depthMask(true);

@@ -466,4 +466,4 @@ export var FONT_VERTICES = new Float32Array([
 export const QUAD_INDICES = new Uint16Array([0, 1, 2, 0, 2, 3]);
 
 
-export const FONT_WH = 545;
+export const FONT_WH = 327;
