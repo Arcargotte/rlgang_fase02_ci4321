@@ -5,12 +5,15 @@ import { mat3, mat4, vec3 } from 'gl-matrix';
 import { ATTRIB, createFixedFunction, LIGHTING, TEXTURE_2D, TEXTURE_UNIT } from './vendor/ff/ff';
 import bushUrl from './textures/bush.png';
 import fontUrl from './font/Arcade1.png';
+import woodUrl from './textures/wood1.png';
+import snowUrl from './textures/snow01.png';
 import {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,
   CLEAR_COLOR,
   CUBE_INDICES,
   CUBE_VERTICES,
+  CUBE_VERTICES_TEXTURE,
   SPHERE_INDICES,
   SPHERE_VERTICES,
   CYLINDER_VERTICES,
@@ -172,8 +175,8 @@ const POWER_LEVEL_OFF : readonly [number, number, number, number] = [155 / 255, 
 const root = new TreeNode('root', 'concept', {scale : [0.6,0.6,0.6], rotation : [0, 0, 0], translation : [0,0,0]});
 
 const floor = root.addChild('floor', 'object', { color: [0.90, 0.90, 0.90, 1],
-  dimensions: [24, 0.2, 48], rotation: [0, 0, 0], scale: [1, 1, 1], translation: [0,-0.2,0], position: [0,0,0]}, 
-  "CUBE");
+  dimensions: [24, 0.2, 48], rotation: [0, 0, 0], scale: [1, 1, 1], translation: [0,-0.2,0], position: [0,0,0], texture: "snow"}, 
+  "CUBE_TEXTURE");
 
 // --------- TANK ----
 
@@ -205,11 +208,11 @@ tank_body.addChild('zacarias_russian_right_track', 'object', { color: [0.3, 0.3,
   dimensions: [0.2, 0.6, 0.6], rotation: [Math.PI / 2, 0, Math.PI], scale: [1, 1, 1], translation: [0.65,-0.15,0], position: [0,0,0]}, 
   "ZACARIAS_RUSSIAN_TANK_TRACK");
 
-const tank_turret = tank.addChild('tank_turret', 'concept', {scale : [1,1,1], rotation : [- Math.PI / 4,0,0], translation : [0,0.40,0], position: [0,0,0]});
+const tank_turret = tank.addChild('tank_turret', 'concept', {scale : [1,1,1], rotation : [- Math.PI / 4,0,0], translation : [0,0.40,0], position: [0,0,0]}, "", false);
 
 const cannon_turret = tank_turret.addChild('cannon_turret', 'object', { color: [59 / 255, 66 / 255, 33 / 255, 1],
   dimensions: [0.35, 0.35, 0.35], rotation: [0, 0, 0], scale: [1, 1, 1], translation: [0,0,0], position: [0,0,0]}, 
-  "SPHERE");
+  "SPHERE", false);
 
 const cannon = cannon_turret.addChild('cannon', 'object', { color: [59 / 255, 66 / 255, 33 / 255, 1],
   dimensions: [0.10, 1, 0.10], rotation: [0, 0, 0], scale: [1, 1, 1], translation: [0,cannon_turret.data.dimensions[1] * 2,0], position: [0,0,0]}, 
@@ -217,7 +220,7 @@ const cannon = cannon_turret.addChild('cannon', 'object', { color: [59 / 255, 66
 
 const cannon_ball = cannon.addChild('cannon_ball', 'object', { color : [0.15,0.15,0.15,1], 
   dimensions: [0.15, 0.15, 0.15], rotation: [0, 0, 0], scale: [1, 1, 1], translation: [0, cannon.data.dimensions[1] / 2,0], position: [0,0,0]},
-  "SPHERE");
+  "SPHERE", false);
 
 // --------- ALIEN 1 ------------
 
@@ -245,8 +248,6 @@ alien3.addChild('mouth_alien3', 'object', { color : [0,0,0,1], dimensions: [0.2,
 
 // --------- RUSSIAN FLAG ----
 
-
-
 const flag = root.addChild('flag', 'concept', {scale : [1,1,1], rotation : [0, 0, 0], translation : [-10,2.5,-12]}, "", false);
 const pole = flag.addChild('pole', 'object', { color: [70 / 255, 70 / 255, 70 / 255, 1],
   dimensions: [0.15, 5, 0.15], rotation: [0, 0, 0], scale: [1, 1, 1], translation: [0,0,0], position: [0,0,0]}, 
@@ -261,14 +262,27 @@ const red_stripe = flag.addChild('red_stripe', 'object', { color: [214 / 255, 39
   dimensions: [2, 0.5, 0.15], rotation: [0, 0, 0], scale: [1, 1, 1], translation: [1.15,1.25,0], position: [0,0,0]}, 
   "CUBE")
 
+// -------------- 
 
+root.addChild('box', 'object', { color: [0.1, 0.1, 0.1, 1],
+  dimensions: [1, 1, 1], rotation: [0, Math.PI/4, 0], scale: [1, 1, 1], translation: [0,0.40,0], position: [0,0,0], texture: "wood"}, 
+  "CUBE_TEXTURE");
 
+root.addChild('box1', 'object', { color: [0.1, 0.1, 0.1, 1],
+  dimensions: [1, 1, 1], rotation: [0, 0, 0], scale: [1, 1, 1], translation: [-4,0.40,-15], position: [0,0,0], texture: "wood"}, 
+  "CUBE_TEXTURE");
+
+  
+root.addChild('box2', 'object', { color: [0.1, 0.1, 0.1, 1],
+  dimensions: [1, 1, 1], rotation: [0, 0, 0], scale: [1, 1, 1], translation: [4,0.40,8], position: [0,0,0], texture: "wood"}, 
+  "CUBE_TEXTURE");
 
 // ---------------------------------------------------------------------------
 // Game loop.
 // ---------------------------------------------------------------------------
 const POWER_LEVEL_STATES = [[true, false, false], [true, true, false], [true, true, true]];
 const CAMERA_ANGLES = [0, Math.PI / 4, - Math.PI / 4, Math.PI];
+const CAMERA_TYPES = ["FREE VIEW", "THIRD PERSON", "TOP VIEW", "FIRST PERSON"];
 const G = 10;
 
 const state = { angle: 0, colorIndex: 0, rotating: true, 
@@ -283,7 +297,7 @@ const state = { angle: 0, colorIndex: 0, rotating: true,
                 just_shot: false, proyectile_shot: false, proyectile_x: 0, proyectile_z: 0, proyectile_y: 0, 
                 fire_power_index : 0, fire_powers : [7, 10, 15], 
                 moving_camera_x: false, moving_camera_mx: false,
-                score: 0,
+                score: 0, camera_type: "free view",
               };
 
 const keysDown = new Set<string>();
@@ -342,7 +356,8 @@ function processInput(): void {
 
   if(isJustPressed('KeyC')){
     state.camera_index = (state.camera_index + 1) % 4;
-    root.data.rotation[1] = CAMERA_ANGLES[state.camera_index];
+    state.camera_type = CAMERA_TYPES[state.camera_index];
+    // root.data.rotation[1] = CAMERA_ANGLES[state.camera_index];
   }
 
   const heads_concept = [alien1, alien2, alien3];
@@ -400,19 +415,11 @@ function update(dt: number): void {
   if(state.moving_x){
     tank.data.translation[2] -= 3 * state.dir_x * dt;
     tank.data.translation[0] -= 3 * state.dir_z * dt;
-
-    // Si es tercera persona
-    // root.data.translation[2] += 3 * root.data.scale[2] * state.dir_x * dt;
-    // root.data.translation[0] += 3 * root.data.scale[0] * state.dir_z * dt;
   }
 
   if(state.moving_mx){
     tank.data.translation[2] += 3 * state.dir_x * dt;
     tank.data.translation[0] += 3 * state.dir_z * dt;
-
-    // Si es tercera persona
-    // root.data.translation[2] -= 3 * root.data.scale[2] * state.dir_x * dt;
-    // root.data.translation[0] -= 3 * root.data.scale[0] * state.dir_z * dt;
   }
 
   if(state.moving_y){
@@ -709,7 +716,9 @@ function writeSentence(gl: WebGL2RenderingContext, ff: FF, fontVao: WebGLVertexA
 
 
 function render(gl: WebGL2RenderingContext, ff: FF, 
-  cubeVao: WebGLVertexArrayObject, vao: WebGLVertexArrayObject,
+  cubeVao: WebGLVertexArrayObject,
+  cubeVaoTexture: WebGLVertexArrayObject,
+  vao: WebGLVertexArrayObject,
   cylinderVao : WebGLVertexArrayObject, 
   arrowVao: WebGLVertexArrayObject, 
   zacariasTrackVAO: WebGLVertexArrayObject,
@@ -717,17 +726,73 @@ function render(gl: WebGL2RenderingContext, ff: FF,
   fontVao: WebGLVertexArrayObject,
   fontVertices: WebGLBuffer,
   bushTexture: WebGLTexture,
-  fontTexture: WebGLTexture
+  fontTexture: WebGLTexture,
+  woodTexture: WebGLTexture,
+  snowTexture: WebGLTexture
 ): void {
   
-  // sceneView = mat4.lookAt(view_model, [-3, 12, -1], [-3, 0, -1], [0, 0, -1]);
+  switch (state.camera_type) {
+    case "FREE VIEW":
+      mat4.lookAt(view_model, [0, 5, 10], [0, 0, 0], [0, 1, 0]);
+      break;
 
-  mat4.lookAt(
-    view_model,
-    [tank.data.translation[0] * root.data.scale[0] + Math.sin(state.tank_body_angle) * 8, 3, tank.data.translation[2] * root.data.scale[2] + Math.cos(state.tank_body_angle) * 8],
-    [tank.data.translation[0] * root.data.scale[0], 0, tank.data.translation[2] * root.data.scale[2]], 
-    [0, 1, 0] 
-  );
+    case "THIRD PERSON":
+      mat4.lookAt(
+        view_model,
+        [tank.data.translation[0] * root.data.scale[0] + Math.sin(state.tank_body_angle) * 8, 2, tank.data.translation[2] * root.data.scale[2] + Math.cos(state.tank_body_angle) * 8],
+        [tank.data.translation[0] * root.data.scale[0], 0, tank.data.translation[2] * root.data.scale[2]], 
+        [0, 1, 0] 
+      );
+      break;
+    
+    case "TOP VIEW":
+      mat4.lookAt(
+        view_model,
+        [tank.data.translation[0] * root.data.scale[0], 12, tank.data.translation[2] * root.data.scale[2]],
+        [tank.data.translation[0] * root.data.scale[0], 0, tank.data.translation[2] * root.data.scale[2]], 
+        [0, 0, -1] 
+      );
+      break;
+    
+    case "FIRST PERSON":
+      mat4.lookAt(
+        view_model,
+        [tank.data.translation[0] * root.data.scale[0], 0.45, tank.data.translation[2] * root.data.scale[2]],
+        [tank.data.translation[0] * root.data.scale[0] - Math.sin(state.cannon_xz_angle) * Math.cos(state.cannon_angle), 0.45 + Math.sin(state.cannon_angle), tank.data.translation[2] * root.data.scale[2] - Math.cos(state.cannon_xz_angle) * Math.cos(state.cannon_angle)], 
+        [0, 1, 0.0001] 
+      );
+      break;
+
+    default:
+      break;
+  }
+
+  // const CAMERA_TYPES = ["free_view", "third_person", "top view", "first_person"];
+
+  // Cenital
+  // mat4.lookAt(
+  //   view_model,
+  //   [tank.data.translation[0] * root.data.scale[0], 12, tank.data.translation[2] * root.data.scale[2]],
+  //   [tank.data.translation[0] * root.data.scale[0], 0, tank.data.translation[2] * root.data.scale[2]], 
+  //   [0, 0, -1] 
+  // );
+
+  // Tercera persona
+  // mat4.lookAt(
+  //   view_model,
+  //   [tank.data.translation[0] * root.data.scale[0] + Math.sin(state.tank_body_angle) * 8, 2, tank.data.translation[2] * root.data.scale[2] + Math.cos(state.tank_body_angle) * 8],
+  //   [tank.data.translation[0] * root.data.scale[0], 0, tank.data.translation[2] * root.data.scale[2]], 
+  //   [0, 1, 0] 
+  // );
+
+  // Primera persona
+  // mat4.lookAt(
+  //   view_model,
+  //   [tank.data.translation[0] * root.data.scale[0], 0.45, tank.data.translation[2] * root.data.scale[2]],
+  //   [tank.data.translation[0] * root.data.scale[0] - Math.sin(state.cannon_xz_angle) * Math.cos(state.cannon_angle), 0.45 + Math.sin(state.cannon_angle), tank.data.translation[2] * root.data.scale[2] - Math.cos(state.cannon_xz_angle) * Math.cos(state.cannon_angle)], 
+  //   [0, 1, 0.0001] 
+  // );
+
 
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);
@@ -853,6 +918,19 @@ function render(gl: WebGL2RenderingContext, ff: FF,
           currentVao = cubeVao;
           currentIndices = CUBE_INDICES;
           break;
+        case "CUBE_TEXTURE":
+          if(node.data.texture){
+            ff.enable(TEXTURE_2D);
+            if(node.data.texture == 'wood'){
+              gl.bindTexture(gl.TEXTURE_2D, woodTexture);
+            } else if(node.data.texture == 'snow'){
+              gl.bindTexture(gl.TEXTURE_2D, snowTexture);
+            }
+            ff.setMaterial({ ambient: [1, 1, 1, 1], diffuse: [1, 1, 1, 1], emissive: [0.3, 0.3, 0.3, 1] });
+            currentVao = cubeVaoTexture;
+            currentIndices = CUBE_INDICES;
+          }
+          break;
         case "ARROW":
           currentVao = arrowVao;
           currentIndices = ARROW_INDICES;
@@ -864,7 +942,11 @@ function render(gl: WebGL2RenderingContext, ff: FF,
       }
 
       gl.bindVertexArray(currentVao);
-      ff.drawElements(gl.TRIANGLES, currentIndices.length, gl.UNSIGNED_SHORT, 0);
+
+      if(state.camera_type != 'FIRST PERSON' || ((node.id != 'cannon_ball' && node.id != 'cannon' && node.id != 'cannon_turret') || (node.id == 'cannon_ball' && state.proyectile_shot)) ){
+        ff.drawElements(gl.TRIANGLES, currentIndices.length, gl.UNSIGNED_SHORT, 0);
+      }
+      
     }
 
     stack_scale.push(data.scale);
@@ -876,8 +958,12 @@ function render(gl: WebGL2RenderingContext, ff: FF,
   gl.depthMask(false);
   ff.enable(TEXTURE_2D);
   gl.bindTexture(gl.TEXTURE_2D, bushTexture);
-  ff.setMaterial({ ambient: [1, 1, 1, 1], diffuse: [1, 1, 1, 1], emissive: [1, 1, 1, 1] });
+  ff.setMaterial({ ambient: [1, 1, 1, 1], diffuse: [1, 1, 1, 1], emissive: [0.3, 0.3, 0.3, 1] });
   gl.bindVertexArray(quadVAO);
+
+  const invView = mat4.invert(mat4.create(), view_model);
+  const camX = invView ? invView[12] : 0;
+  const camZ = invView ? invView[14] : 0;
 
   for (const pos of sortedBushes) {
 
@@ -898,6 +984,29 @@ function render(gl: WebGL2RenderingContext, ff: FF,
     mat4.fromTranslation(translation, [root.data.translation[0], root.data.translation[1], root.data.translation[2]]);
     mat4.multiply(quad_model, translation, quad_model);
 
+    const dx = camX - quad_model[12];
+    const dz = camZ - quad_model[14];
+    const angleY = Math.atan2(dx, dz);
+
+    const sx = 0.7 * root.data.scale[0];
+    const sy = 0.7 * root.data.scale[1];
+    const sz = 0.7 * root.data.scale[2];
+
+    const c = Math.cos(angleY);
+    const s = Math.sin(angleY);
+
+    quad_model[0] = c * sx;
+    quad_model[1] = 0;
+    quad_model[2] = -s * sx;
+
+    quad_model[4] = 0;
+    quad_model[5] = sy;
+    quad_model[6] = 0;
+
+    quad_model[8]  = s * sz;
+    quad_model[9]  = 0;
+    quad_model[10] = c * sz;
+
     ff.setModelMatrix(quad_model);
     ff.setNormalMatrix(mat3.normalFromMat4(normalMatrix, quad_model));
     ff.drawElements(gl.TRIANGLES, QUAD_INDICES.length, gl.UNSIGNED_SHORT, 0);
@@ -916,7 +1025,7 @@ function render(gl: WebGL2RenderingContext, ff: FF,
   gl.bindTexture(gl.TEXTURE_2D, fontTexture);
 
 
-  writeSentence(gl, ff, fontVao, quadVAO, fontVertices, 30, 745, "FREE VIEW", 14, 2, [0, 1, 0, 1], 5, [1, 1, 1, 1]);
+  writeSentence(gl, ff, fontVao, quadVAO, fontVertices, 30, 745, CAMERA_TYPES[state.camera_index], 14, 2, [0, 1, 0, 1], 5, [1, 1, 1, 1]);
   writeSentence(gl, ff, fontVao, quadVAO, fontVertices, 512, 745, "SCORE " + state.score.toString() , 14, 2, [0, 1, 0, 1], 5, [1, 1, 1, 1]);
 
   ff.disable(TEXTURE_2D);
@@ -934,6 +1043,9 @@ async function run(canvas: HTMLCanvasElement): Promise<void> {
   const cube_vertices = createVertexBuffer(gl, CUBE_VERTICES);
   const cube_indices = createIndexBuffer(gl, CUBE_INDICES);
   const cube_vao = createVAO(gl, cube_vertices, cube_indices);
+
+  const cube_vertices_texture = createVertexBuffer(gl, CUBE_VERTICES_TEXTURE);
+  const cube_vao_texture = createVAO(gl, cube_vertices_texture, cube_indices, true);
 
   const vertices = createVertexBuffer(gl, SPHERE_VERTICES);
   const indices = createIndexBuffer(gl, SPHERE_INDICES);
@@ -957,10 +1069,12 @@ async function run(canvas: HTMLCanvasElement): Promise<void> {
   const bushTexture = await createTexture(gl, bushUrl, gl.NEAREST);
 
   const fontTexture = await createTexture(gl, fontUrl, gl.LINEAR);
-
   const fontVertices = createDynamicVertexBuffer(gl, FONT_VERTICES);
   const fontIndices = createIndexBuffer(gl, QUAD_INDICES);
   const fontVao = createVAO(gl, fontVertices, fontIndices, true);
+
+  const woodTexture = await createTexture(gl, woodUrl, gl.LINEAR);
+  const snowTexture = await createTexture(gl, snowUrl, gl.LINEAR);
 
   setupState(gl, canvas);
   setupScene(ff);
@@ -978,7 +1092,7 @@ async function run(canvas: HTMLCanvasElement): Promise<void> {
     last = now;
     processInput();
     update(dt);
-    render(gl, ff, cube_vao, vao, cylinder_vao, arrow_vao, zacarias_track_vao, quadVao, fontVao, fontVertices, bushTexture, fontTexture);
+    render(gl, ff, cube_vao, cube_vao_texture, vao, cylinder_vao, arrow_vao, zacarias_track_vao, quadVao, fontVao, fontVertices, bushTexture, fontTexture, woodTexture, snowTexture);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

@@ -51,6 +51,43 @@ export const CUBE_VERTICES = new Float32Array([
   -0.5, -0.5,  0.5,   0, -1,  0,
 ]);
 
+// 24 vertices (4 per face), not 8 corners. A corner is shared by 3 faces, but a vertex holds
+// only one normal. Each face needs its own normal for flat lighting, so each face gets its own 4 vertices.
+/** Interleaved vertex data: x, y, z, nx, ny, nz per vertex. Half-size 0.5, counter-clockwise seen from outside. */
+export const CUBE_VERTICES_TEXTURE = new Float32Array([
+  //   x      y      z    nx  ny  nz
+  // +Z face (front)
+  -0.5, -0.5,  0.5,   0,  0,  1,   0, 0, // bottom left
+   0.5, -0.5,  0.5,   0,  0,  1,   1, 0, // bottom right
+   0.5,  0.5,  0.5,   0,  0,  1,   1, 1, // top right
+  -0.5,  0.5,  0.5,   0,  0,  1,   0, 1, // top left
+  // -Z face (back)
+   0.5, -0.5, -0.5,   0,  0, -1,   0, 0,
+  -0.5, -0.5, -0.5,   0,  0, -1,   1, 0,
+  -0.5,  0.5, -0.5,   0,  0, -1,   1, 1,
+   0.5,  0.5, -0.5,   0,  0, -1,   0, 1,
+  // +X face (right)
+   0.5, -0.5,  0.5,   1,  0,  0,   0, 0,
+   0.5, -0.5, -0.5,   1,  0,  0,   1, 0,
+   0.5,  0.5, -0.5,   1,  0,  0,   1, 1,
+   0.5,  0.5,  0.5,   1,  0,  0,   0, 1,
+  // -X face (left)
+  -0.5, -0.5, -0.5,  -1,  0,  0,   0, 0,
+  -0.5, -0.5,  0.5,  -1,  0,  0,   1, 0,
+  -0.5,  0.5,  0.5,  -1,  0,  0,   1, 1,
+  -0.5,  0.5, -0.5,  -1,  0,  0,   0, 1,
+  // +Y face (top)
+  -0.5,  0.5,  0.5,   0,  1,  0,   0, 0,
+   0.5,  0.5,  0.5,   0,  1,  0,   1, 0,
+   0.5,  0.5, -0.5,   0,  1,  0,   1, 1,
+  -0.5,  0.5, -0.5,   0,  1,  0,   0, 1,
+  // -Y face (bottom)
+  -0.5, -0.5, -0.5,   0, -1,  0,   0, 0,
+   0.5, -0.5, -0.5,   0, -1,  0,   1, 0,
+   0.5, -0.5,  0.5,   0, -1,  0,   1, 1,
+  -0.5, -0.5,  0.5,   0, -1,  0,   0, 1,
+]);
+
 /** Two triangles per face, 36 indices. Each face: (0, 1, 2) and (0, 2, 3), both counter-clockwise. */
 export const CUBE_INDICES = new Uint16Array([
    0,  1,  2,   0,  2,  3, // +Z
