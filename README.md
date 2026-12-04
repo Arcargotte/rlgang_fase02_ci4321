@@ -30,13 +30,14 @@ Es un juego de un tanque que mata alienígenas.
 
 ## Controles
 
--  ```← →```  Para movimiento horizontal
--  ```↑ ↓```  Para movimiento del cañón
--  ```1 2 3```   Para cambiar la fuerza del lanzamiento
--  ```F``` Para cambiar la fuerza de lanzamiento una por una
--  ```Space```  Para disparar
--  ```R``` Para resetear
--  ```C``` Para cambiar la cámara a puntos específicos
--  ```M``` Para detener o prender la música
--  ```Numpad 4  Numpad 6``` Para mover la cámara alrededor del eje Y 
- 
+- `W` `A` `S` `D` Para movimiento de la base del vehículo (`W` / `S` para avanzar y `A` / `D` para rotar)
+- `←` `→` Para rotar la torreta o "cabeza" del vehículo
+- `↑` `↓` Para subir o bajar el ángulo del cañón
+- `1` `2` `3` Para elegir el nivel de fuerza del lanzamiento
+- `F` Para cambiar la fuerza de lanzamiento una por una
+- `Space` Para disparar (solo si el proyectil está disponible)
+- `R` Para reiniciar el juego
+- `C` Para cambiar la cámara a puntos específicos
+- `V` Para cambiar el terreno
+- `M` Para detener o prender la música
+- `Numpad 4` `Numpad 6` Para mover la cámara alrededor del eje Y
