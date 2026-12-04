@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Implementación autocontenida de Perlin Noise 2D
+// Implementación de Perlin Noise 2D
 // ---------------------------------------------------------------------------
 class PerlinNoise2D {
   private perm: Uint8Array;
@@ -9,7 +9,6 @@ class PerlinNoise2D {
     const p = new Uint8Array(256);
     for (let i = 0; i < 256; i++) p[i] = i;
 
-    // Barajar con semilla determinista (LCG)
     let s = seed >>> 0;
     for (let i = 255; i > 0; i--) {
       s = (Math.imul(1664525, s) + 1013904223) >>> 0;
@@ -62,18 +61,17 @@ class PerlinNoise2D {
     const x1 = this.lerp(u, this.grad(aa, xf, yf), this.grad(ba, xf - 1, yf));
     const x2 = this.lerp(u, this.grad(ab, xf, yf - 1), this.grad(bb, xf - 1, yf - 1));
 
-    // Normalizar de [-1, 1] a [0, 1]
     return (this.lerp(v, x1, x2) + 1) * 0.5;
   }
 }
 
-// ---------------------------------------------------------------------------
+// -------------------------------------------------------
 // Generador de N coordenadas (x, z) usando Perlin Noise
-// ---------------------------------------------------------------------------
+// -------------------------------------------------------
 export interface CoordXZ {
   x: number;
   z: number;
-  density: number; // Valor del ruido [0..1], útil para escalar el tamaño del arbusto
+  density: number;
 }
 
 export function generatePerlinCoords(
@@ -83,10 +81,10 @@ export function generatePerlinCoords(
   z1: number,
   z2: number,
   options: {
-    scale?: number;      // Frecuencia del ruido (menor = grupos más grandes, mayor = más disperso)
-    threshold?: number;  // Umbral mínimo [0..1] para aceptar una coordenada (ej. 0.55)
-    seed?: number;       // Semilla para reproducibilidad
-    minDistance?: number;// Distancia mínima opcional entre objetos para que no se solapen
+    scale?: number;      
+    threshold?: number; 
+    seed?: number;       
+    minDistance?: number;
   } = {}
 ): CoordXZ[] {
   const {
@@ -99,14 +97,14 @@ export function generatePerlinCoords(
   const perlin = new PerlinNoise2D(seed);
   const coords: CoordXZ[] = [];
 
-  // PRNG determinista para los candidatos
+  
   let rngState = (seed ^ 0x9e3779b9) >>> 0;
   const nextRand = () => {
     rngState = (Math.imul(1664525, rngState) + 1013904223) >>> 0;
     return rngState / 4294967296;
   };
 
-  const maxAttempts = n * 200; // Evita bucles infinitos si el threshold es muy alto
+  const maxAttempts = n * 200;
   let attempts = 0;
 
   while (coords.length < n && attempts < maxAttempts) {
@@ -117,7 +115,6 @@ export function generatePerlinCoords(
     const density = perlin.noise(x * scale, z * scale);
 
     if (density >= threshold) {
-      // Comprobar distancia mínima respecto a las coordenadas ya aceptadas
       const tooClose = coords.some(
         (c) => Math.hypot(c.x - x, c.z - z) < minDistance
       );

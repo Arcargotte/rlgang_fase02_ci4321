@@ -1,5 +1,4 @@
 import bgmFile from '../assets/music/rasputin_shortened.mp3'
-
 import './style.css';
 import { mat3, mat4, vec3 } from 'gl-matrix';
 import { ATTRIB, createFixedFunction, LIGHTING, TEXTURE_2D, TEXTURE_UNIT } from './vendor/ff/ff';
@@ -55,12 +54,12 @@ import {
   head_alien3,
   OBSTACLE_BOXES,
 } from './scene';
-
-
 import { TreeNode } from './treenode';
 import { generatePerlinCoords } from './p_noise';
 
-//MUSIC
+// -----------------------------------------
+//                 Music
+// ------------------------------------------
 const bgm = new Audio(bgmFile);
 bgm.loop = true;
 bgm.volume = 0.05;
@@ -86,14 +85,13 @@ function initAudioOnUserInteraction(): void {
   window.addEventListener('click', startAudio);
 }
 
-// Llamar al arrancar la app
 initAudioOnUserInteraction();
 
 
-// Probar el Font Mapping
-
+// -----------------------------------------
+//             Font Mapping
+// ------------------------------------------
 import rawFontMap from './font/Arcade.json';
-
 export interface GlyphRect {
   x: number;
   y: number;
@@ -101,7 +99,7 @@ export interface GlyphRect {
   height: number;
 }
 
-// Recorrer el array rawFontMap.chars y usar c.id como clave del Map
+// Extraer el formato del JSON de la fuente
 export const fontMap = new Map<number, GlyphRect>(
   rawFontMap.chars.map(({ id, ...rect }) => [id, rect])
 );
@@ -109,7 +107,7 @@ export const fontMap = new Map<number, GlyphRect>(
 type FF = ReturnType<typeof createFixedFunction>;
 
 const ROTATION_SPEED = 0.8; 
-const MAX_DT = 0.1; // seconds
+const MAX_DT = 0.1;
 
 function getContext(canvas: HTMLCanvasElement): WebGL2RenderingContext {
   const gl = canvas.getContext('webgl2');
@@ -193,12 +191,15 @@ function setupScene(ff: FF): void {
 
 
 // ---------------------------------------------------------------------------
-// Game loop.
+//                                Game loop
 // ---------------------------------------------------------------------------
+
+// Variables globales
 const POWER_LEVEL_STATES = [[true, false, false], [true, true, false], [true, true, true]];
 const CAMERA_TYPES = ["FREE VIEW", "THIRD PERSON", "TOP VIEW", "FIRST PERSON"];
 const G = 10;
 
+// Variables del estado de juego
 const state = { angle: 0, colorIndex: 0, rotating: true, 
                 moving_x: false, moving_mx: false, moving_y: false, moving_my: false,
                 tank_body_angle: 0, dir_x: 1, dir_z: 0,
@@ -211,7 +212,7 @@ const state = { angle: 0, colorIndex: 0, rotating: true,
                 just_shot: false, proyectile_shot: false, proyectile_x: 0, proyectile_z: 0, proyectile_y: 0, 
                 fire_power_index : 0, fire_powers : [7, 10, 15], 
                 moving_camera_x: false, moving_camera_mx: false,
-                score: 0, camera_type: "FREE VIEW", mars: false
+                score: 0, camera_type: "FREE VIEW", mars: false, is_falling: false, tank_vy: 0, show_crosshair: false
               };
 
 const keysDown = new Set<string>();
@@ -271,6 +272,9 @@ function processInput(): void {
   if(isJustPressed('KeyC')){
     state.camera_index = (state.camera_index + 1) % 4;
     state.camera_type = CAMERA_TYPES[state.camera_index];
+
+    state.show_crosshair = state.camera_type == "FIRST PERSON";
+
   }
 
   const heads_concept = [alien1, alien2, alien3];
@@ -287,7 +291,6 @@ function processInput(): void {
 
     tank_turret.data.rotation[0] = - Math.PI / 4;
     state.cannon_angle = Math.PI / 4;
-
 
     state.fire_power_index = 0;
     state.power_state = POWER_LEVEL_STATES[0];
@@ -323,7 +326,6 @@ function processInput(): void {
   state.moving_camera_x = isHeld('Numpad6');
   state.moving_camera_mx = isHeld('Numpad4');
 
-
   state.rotating_cannon_y = isHeld('ArrowUp');
   state.rotating_cannon_my = isHeld('ArrowDown');
 
@@ -333,7 +335,6 @@ function processInput(): void {
   keysLastFrame.clear();
   keysDown.forEach((key) => keysLastFrame.add(key));
 }
-
 
 function update(dt: number): void {
   if (state.rotating) state.angle += ROTATION_SPEED * dt;
@@ -446,13 +447,11 @@ function update(dt: number): void {
     }
   }
 
-  // Solo rotar las ruedas si el tanque efectivamente se desplazó
   if (moved && wheelDir !== 0) {
     for (let wheel of wheels) {
       wheel.data.rotation[1] += wheelDir * state.rotation_angular_velocity * 5 * dt;
     }
   }
-
 
   if(state.moving_camera_x){
     root.data.rotation[1] -=  (Math.PI / 11)  * dt; 
@@ -513,7 +512,6 @@ function update(dt: number): void {
 
     const heads_array = [head_alien1, head_alien2, head_alien3];
     const heads_concept = [alien1, alien2, alien3];
-
     var disabled_count = 0;
 
     for(var i = 0; i < 3; i += 1){
@@ -548,10 +546,64 @@ function update(dt: number): void {
 
     }
   }
+
+
+  // Detección de caída
+  const FLOOR_HALF_X = 12;
+  const FLOOR_HALF_Z = 24;
+  const TANK_GROUND_Y = 0.355;
+
+  // Umbral de caída
+  const RESPAWN_Y_THRESHOLD = -15; 
+
+  const tx = tank.data.translation[0];
+  const tz = tank.data.translation[2];
+
+  const outOfBounds = Math.abs(tx) > FLOOR_HALF_X || Math.abs(tz) > FLOOR_HALF_Z;
+
+  if (outOfBounds || state.is_falling) {
+    state.is_falling = true;
+
+    var last_state_crosshair = state.show_crosshair;
+
+    if(state.show_crosshair){
+      state.show_crosshair = false;
+    }
+
+    state.tank_vy -= G * dt;
+    tank.data.translation[1] += state.tank_vy * dt;
+
+    tank_body.data.rotation[0] -= 1.2 * dt;
+    if (tank.data.translation[1] < RESPAWN_Y_THRESHOLD) {
+      tank.data.translation[0] = 0;
+      tank.data.translation[1] = TANK_GROUND_Y;
+      tank.data.translation[2] = 0;
+
+      state.tank_vy = 0;
+      state.is_falling = false;
+      tank_body.data.rotation[0] = 0;
+      tank_body.data.rotation[1] = 0;
+      state.tank_body_angle = 0;
+      state.dir_x = 1;
+      state.dir_z = 0;
+
+      state.shoot_xz_angle = 0; 
+      state.cannon_xz_angle = 0; 
+      state.dir_cannon_x = 0; 
+      state.dir_cannon_z = 1;
+
+      tank_turret.data.rotation[1] = state.cannon_xz_angle; 
+
+      if(last_state_crosshair){
+        state.show_crosshair = true;
+      }
+    }
+  }
+
 }
 
 // ---------------------------------------------------------------------------
-// Renderizado de Trayectoria
+//                        Renderizado de Trayectoria
 // ---------------------------------------------------------------------------
 const trajectoryModel = mat4.create();
 const pointTranslation = mat4.create();
@@ -576,8 +628,6 @@ function renderTrajectoryPreview(
   const discriminant = (vy0 ** 2) + (2 * G * h);
   const totalTime = (vy0 + Math.sqrt(discriminant)) / G;
 
-
-  // const totalTime = (2 * vy0) / G;
   const steps = 20; 
   const dtStep = totalTime / steps;
 
@@ -597,13 +647,12 @@ function renderTrajectoryPreview(
     // Desplazamiento parabólico sobre la matriz base del cañón
     mat4.fromTranslation(pointTranslation, [relX, relY, relZ]);
     mat4.fromYRotation(new_rotation, Math.PI);
-    //mat4.multiply(trajectoryModel, new_rotation, baseLaunchModel);
     mat4.multiply(trajectoryModel, pointTranslation, baseLaunchModel);
     
     // Escala pequeña para los puntos
     mat4.multiply(trajectoryModel, trajectoryModel, dotScaling);
 
-    // root
+    // Transformaciones de root
     mat4.fromScaling(parent_scaling, [rootData.scale[0], rootData.scale[1], rootData.scale[2]]);
     mat4.multiply(trajectoryModel, parent_scaling, trajectoryModel);
   
@@ -617,23 +666,24 @@ function renderTrajectoryPreview(
     mat4.fromTranslation(translation, [rootData.translation[0], rootData.translation[1], rootData.translation[2]]);
     mat4.multiply(trajectoryModel, translation, trajectoryModel);
 
-    // Dibujar esfera
     ff.setModelMatrix(trajectoryModel);
     ff.setNormalMatrix(mat3.normalFromMat4(normalMatrix, trajectoryModel));
     ff.drawElements(gl.TRIANGLES, SPHERE_INDICES.length, gl.UNSIGNED_SHORT, 0);
   }
 }
 
-const bushPositions = generatePerlinCoords(75, -10, 10, -20, 15, {
+// Llamada a la función de ruido de Perlin para setear las posiciones de la grama
+const bushPositions = generatePerlinCoords(50, -10, 10, -20, 15, {
   scale: 0.18,
   threshold: 0.52,
   seed: 2026,
   minDistance: 1.2,
 });
 
+// Deben estar ordenadas para que no se solapen (por el tema del CULL_FACES)
 const sortedBushes = [...bushPositions].sort((a, b) => a.z - b.z);
 
-
+// Función para definir el buffer de vértices para una letra de la fuente
 function defineVertices(gl: WebGL2RenderingContext, fontBuffer: WebGLBuffer, c: string): void {
   const charCode = c.charCodeAt(0);
   const font = fontMap.get(charCode);
@@ -654,31 +704,29 @@ function defineVertices(gl: WebGL2RenderingContext, fontBuffer: WebGLBuffer, c: 
   }
 }
 
-
-
 // ---------------------------------------------------------------------------
-// Loop Phase 3: Render
+//                                Render
 // ---------------------------------------------------------------------------
+
+// Matrices de transformación
 const model = mat4.create();
 const normalMatrix = mat3.create();
-
 const rotation = mat4.create();
 const rotationX = mat4.create();
 const rotationY = mat4.create();
 const rotationZ = mat4.create();
-
 const scaling = mat4.create();
 const parent_scaling = mat4.create();
 const translation = mat4.create();
-
 var proyectile_model = mat4.create();
-
 const quad_model = mat4.create();
 const ui_model = mat4.create();
-
 const view_model = mat4.create();
-var sceneView = mat4.lookAt(view_model, [0, 5, 10], [0, 0, 0], [0, 1, 0]);
+const background_model = mat4.create();
+const crosshairModel = mat4.create();
 
+// Vista y proyección para la escena
+var sceneView = mat4.lookAt(view_model, [0, 5, 10], [0, 0, 0], [0, 1, 0]);
 const sceneProjection = mat4.perspective(
   mat4.create(),
   Math.PI / 4,
@@ -687,6 +735,7 @@ const sceneProjection = mat4.perspective(
   100
 );
 
+// Vista y proyección para la UI
 const uiView = mat4.create();
 const uiProjection = mat4.ortho(
   mat4.create(),
@@ -698,8 +747,8 @@ const uiProjection = mat4.ortho(
   1
 );
 
-const background_model = mat4.create();
 
+// Función para escribir una frase con un fondito :)
 function writeSentence(gl: WebGL2RenderingContext, ff: FF, fontVao: WebGLVertexArrayObject, quadVao: WebGLVertexArrayObject,
   fontVertices: WebGLBuffer, init_x : number, init_y : number, sentence: string, font_size: number, gap: number, 
   color: [number, number, number, number], padding: number, background_color: [number, number, number, number]){
@@ -718,7 +767,6 @@ function writeSentence(gl: WebGL2RenderingContext, ff: FF, fontVao: WebGLVertexA
   ff.setNormalMatrix(mat3.normalFromMat4(normalMatrix, background_model));
   ff.drawElements(gl.TRIANGLES, QUAD_INDICES.length, gl.UNSIGNED_SHORT, 0);
 
-
   ff.enable(TEXTURE_2D);
   ff.setMaterial({
     ambient: color,
@@ -726,7 +774,6 @@ function writeSentence(gl: WebGL2RenderingContext, ff: FF, fontVao: WebGLVertexA
     emissive: [0.1, 0.1, 0.1, 1],
   });
   for (const letter of sentence) {
-    
     mat4.fromTranslation(ui_model, [(letter == 'l' || letter == 'i') ? init_x - font_size / 4: init_x, init_y, 0]);
     if(letter == 'l' || letter == 'i'){
       init_x += font_size / 2 + gap;
@@ -741,13 +788,12 @@ function writeSentence(gl: WebGL2RenderingContext, ff: FF, fontVao: WebGLVertexA
     ff.setModelMatrix(ui_model);
     ff.setNormalMatrix(mat3.normalFromMat4(normalMatrix, ui_model));
     ff.drawElements(gl.TRIANGLES, QUAD_INDICES.length, gl.UNSIGNED_SHORT, 0);
-
   }
 }
 
+// Función para renderizar el sky box
 const skyboxView = mat4.create();
 const skyboxModel = mat4.create();
-// Escala grande dentro de tu plano far (100), por ejemplo 50
 mat4.fromScaling(skyboxModel, [100, 100, 100]);
 
 function renderSkybox(
@@ -756,7 +802,6 @@ function renderSkybox(
   skyCubeVao: WebGLVertexArrayObject,
   skyTexture: WebGLTexture
 ): void {
-
   mat4.copy(skyboxView, view_model);
   skyboxView[12] = 0;
   skyboxView[13] = 0;
@@ -783,7 +828,6 @@ function renderSkybox(
   ff.drawElements(gl.TRIANGLES, CUBE_INDICES.length, gl.UNSIGNED_SHORT, 0);
   gl.bindVertexArray(null);
 
-  // Restaurar estado limpio para el resto de la escena
   ff.disable(TEXTURE_2D);
   gl.depthMask(true);
   gl.enable(gl.DEPTH_TEST);
@@ -791,9 +835,7 @@ function renderSkybox(
   ff.setViewMatrix(view_model);
 }
 
-
-const crosshairModel = mat4.create();
-
+// Función de renderizado de los objetos
 function render(gl: WebGL2RenderingContext, ff: FF, 
   cubeVao: WebGLVertexArrayObject,
   cubeVaoTexture: WebGLVertexArrayObject,
@@ -813,6 +855,7 @@ function render(gl: WebGL2RenderingContext, ff: FF,
   crossHairTexture: WebGLTexture
 ): void {
   
+  // Changing camera type
   switch (state.camera_type) {
     case "FREE VIEW":
       mat4.lookAt(view_model, [0, 5, 10], [0, 0, 0], [0, 1, 0]);
@@ -851,7 +894,6 @@ function render(gl: WebGL2RenderingContext, ff: FF,
 
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);
-  // gl.disable(gl.BLEND);
 
   renderSkybox(gl, ff, cubeVaoTexture, skyTexture);
 
@@ -904,7 +946,6 @@ function render(gl: WebGL2RenderingContext, ff: FF,
 
         if(i == 1){
           const origin_to_position = vec3.fromValues(0, 0, 0);
-
           vec3.transformMat4(origin_to_position, origin_to_position, model);
 
           node.data.position[0] = origin_to_position[0];
@@ -941,7 +982,7 @@ function render(gl: WebGL2RenderingContext, ff: FF,
         mat4.fromScaling(parent_scaling, [stack_scale[0][0], stack_scale[0][1], stack_scale[0][2]]);
         mat4.multiply(model, parent_scaling, model);
 
-        // Parent rotation
+        // Rotación del padre
         mat4.fromXRotation(rotationX, stack_rotation[0][0]);
         mat4.fromYRotation(rotationY, stack_rotation[0][1]);
         mat4.fromZRotation(rotationZ, stack_rotation[0][2]);
@@ -949,7 +990,7 @@ function render(gl: WebGL2RenderingContext, ff: FF,
         mat4.multiply(rotation, rotationZ, rotation);
         mat4.multiply(model, rotation, model);
 
-        // Parent translation
+        // Traslación del padre
         mat4.fromTranslation(translation, [stack_translation[0][0], stack_translation[0][1], stack_translation[0][2]]);
         mat4.multiply(model, translation, model);
       }
@@ -962,6 +1003,7 @@ function render(gl: WebGL2RenderingContext, ff: FF,
       var currentVao = vao;
       var currentIndices = SPHERE_INDICES;
 
+      // Setear el VAO según el tipo de figura
       switch(node.figure){
         case "SPHERE":
           currentVao = vao;
@@ -1007,30 +1049,30 @@ function render(gl: WebGL2RenderingContext, ff: FF,
           currentIndices = ZACARIAS_RUSSIAN_TANK_TRACK_INDICES;
           break;
       }
-
       gl.bindVertexArray(currentVao);
-
+      
+      // No dibujar la BOLA, el cañón ni la cúpula si está en primera persona
       if(state.camera_type != 'FIRST PERSON' || ((node.id != 'cannon_ball' && node.id != 'cannon' && node.id != 'cannon_turret') || (node.id == 'cannon_ball' && state.proyectile_shot)) ){
         ff.drawElements(gl.TRIANGLES, currentIndices.length, gl.UNSIGNED_SHORT, 0);
         ff.disable(TEXTURE_2D);
       }
-      
     }
-
     stack_scale.push(data.scale);
     stack_rotation.push(data.rotation);
     stack_translation.push(data.translation);
-
   }, 0, stack_scale, stack_rotation, stack_translation);
 
+  // Activar texturas porque hay que pintar la grama
   gl.depthMask(false);
   ff.enable(TEXTURE_2D);
   gl.bindTexture(gl.TEXTURE_2D, bushTexture);
   ff.setMaterial({ ambient: [1, 1, 1, 1], diffuse: [1, 1, 1, 1], emissive: [0.3, 0.3, 0.3, 1] });
   gl.bindVertexArray(quadVAO);
 
-
+  // No pintamos la grama si estamos en marte, ¿de cuándo acá ha habido grama en marte?
   if(!state.mars){
+
+    // Devolver los cambios de root porque no ayudan a que mire a la cámara
     const rootMatrix = mat4.create();
     mat4.fromTranslation(rootMatrix, [root.data.translation[0], root.data.translation[1], root.data.translation[2]]);
     mat4.rotateZ(rootMatrix, rootMatrix, root.data.rotation[2]);
@@ -1049,6 +1091,9 @@ function render(gl: WebGL2RenderingContext, ff: FF,
     const sy = 0.7 * root.data.scale[1];
     const sz = 0.7 * root.data.scale[2];
 
+    // A cada grama le hacemos mirar a la cámara
+    // (Pudimos haber usado lookAt con el objetivo en la cámara,
+    // pero hubiéramos perdido esencia, y así era más fácil para nosotros :|)
     for (const pos of sortedBushes) {
       mat4.fromTranslation(quad_model, [pos.x, 0.35, pos.z]);
       mat4.multiply(quad_model, rootMatrix, quad_model);
@@ -1069,9 +1114,7 @@ function render(gl: WebGL2RenderingContext, ff: FF,
     }
   }
 
-  // --------------------------------------------------------
-  //            Asegurar las variables para la UI
-  // -------------------------------------------------------
+  // Configurar el entorno para empezar a dibujar la UI, yuju
   gl.clear(gl.DEPTH_BUFFER_BIT);
   gl.disable(gl.DEPTH_TEST);
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -1081,10 +1124,13 @@ function render(gl: WebGL2RenderingContext, ff: FF,
   // Dibujar en la UI
   gl.bindTexture(gl.TEXTURE_2D, fontTexture);
 
+  // Dibujar oraciones pues, con un fondo que tiene padding y todo, no me preguntes qué es cada parámetro que olvidé el orden jaja
+  // Para saber el orden hay que subir hasta arriba arriba, en algún momento le pondremos escaleras mecánicas
   writeSentence(gl, ff, fontVao, quadVAO, fontVertices, 30, 745, CAMERA_TYPES[state.camera_index], 14, 2, [0, 1, 0, 1], 5, [1, 1, 1, 1]);
   writeSentence(gl, ff, fontVao, quadVAO, fontVertices, 512, 745, "SCORE " + state.score.toString() , 14, 2, [0, 1, 0, 1], 5, [1, 1, 1, 1]);
 
-  if(state.camera_type == "FIRST PERSON"){
+  // Es fácil de intuir para qué es esto
+  if(state.show_crosshair){
     mat4.fromTranslation(crosshairModel, [512, 390, 0]);
     mat4.scale(crosshairModel, crosshairModel, [50, 50, 1]);
     
@@ -1101,11 +1147,9 @@ function render(gl: WebGL2RenderingContext, ff: FF,
     ff.setNormalMatrix(mat3.normalFromMat4(normalMatrix, crosshairModel));
     ff.drawElements(gl.TRIANGLES, QUAD_INDICES.length, gl.UNSIGNED_SHORT, 0);
   } 
-
-  // Indicador de potencia en la UI
-
   ff.disable(TEXTURE_2D);
 
+  // Indicador de potencia de la UI, está arriba a la derecha
   for (let i = 0; i < 3; i++) {
     const quad_x = 950;
     const quad_y = 710 + i * 20;
@@ -1124,19 +1168,16 @@ function render(gl: WebGL2RenderingContext, ff: FF,
     ff.drawElements(gl.TRIANGLES, QUAD_INDICES.length, gl.UNSIGNED_SHORT, 0);
   }
   
-  
-  
-
-
   ff.disable(TEXTURE_2D);
   gl.depthMask(true);
-
 }
 
 
 
-
-async function run(canvas: HTMLCanvasElement): Promise<void> {
+// ---------------------------------------------------------------------------
+//                                Run
+// ---------------------------------------------------------------------------
+async function run(canvas: HTMLCanvasElement): Promise<void> {  
   const gl = getContext(canvas);
   const ff = createFixedFunction(gl, { debug: true });
 

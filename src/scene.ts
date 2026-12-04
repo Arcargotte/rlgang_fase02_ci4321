@@ -3,6 +3,7 @@ import { TreeNode } from './treenode';
 export const POWER_LEVEL_ON: readonly [number, number, number, number] = [1, 31 / 255, 31 / 255, 1];
 export const POWER_LEVEL_OFF: readonly [number, number, number, number] = [155 / 255, 53 / 255, 53 / 255, 1];
 
+// Aquí están todos los objetos de la escena
 export const root = new TreeNode('root', 'concept', { scale: [0.6, 0.6, 0.6], rotation: [0, 0, 0], translation: [0, 0, 0] });
 
 root.addChild('floor', 'object', {
@@ -10,7 +11,6 @@ root.addChild('floor', 'object', {
   dimensions: [24, 0.2, 48], rotation: [0, 0, 0], scale: [1, 1, 1], translation: [0, -0.2, 0], position: [0, 0, 0], texture: "snow"
 }, "CUBE_TEXTURE");
 
-// --------- TANK ----
 export const tank = root.addChild('tank', 'concept', { scale: [1, 1, 1], rotation: [0, 0, 0], translation: [-5, 0.355, 2] });
 export const tank_body = tank.addChild('tank_body', 'concept', { scale: [1, 1, 1], rotation: [0, 0, 0], translation: [0, 0, 0] });
 

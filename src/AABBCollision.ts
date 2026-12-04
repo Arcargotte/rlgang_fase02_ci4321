@@ -20,7 +20,7 @@ export function getTankRotatedAABB(
   y: number,
   z: number,
   angleY: number,
-  baseHalf: [number, number, number] = [0.75, 0.35, 0.5] // Semidimensiones del tanque (1.5 ancho con orugas, 0.7 alto, 1.0 largo)
+  baseHalf: [number, number, number] = [0.75, 0.35, 0.5]
 ): AABB {
   const c = Math.abs(Math.cos(angleY));
   const s = Math.abs(Math.sin(angleY));

@@ -167,18 +167,6 @@ const sphere = generateSphere(1, 36, 18);
 export const SPHERE_VERTICES = sphere.vertices;
 export const SPHERE_INDICES = sphere.indexes;
 
-
-
-
-
-
-
-
-
-
-
-
-
 export function generateCylinder(
   radius: number = 1,
   height: number = 1.0,
@@ -261,9 +249,6 @@ const cylinder = generateCylinder(1, 1, 36, 1);
 export const CYLINDER_VERTICES = cylinder.vertices;
 export const CYLINDER_INDICES = cylinder.indices;
 
-
-
-
 const ARROW_X = 0.2;
 const ARROW_TOP_Y = 0.25;
 const ARROW_BOTTOM_Y = 0.08;
@@ -303,11 +288,6 @@ export const ARROW_VERTICES = new Float32Array([
 
 ]);
 
-
-
-
-
-/** Two triangles per face, 36 indices. Each face: (0, 1, 2) and (0, 2, 3), both counter-clockwise. */
 export const ARROW_INDICES = new Uint16Array([
    0,  1,  2,   0,  1,  3,
    4,  5,  6,   4,  5,  7,
@@ -316,8 +296,6 @@ export const ARROW_INDICES = new Uint16Array([
    16, 17, 18,  17, 18, 19,
    20, 21, 22,  21, 22, 23
 ]);
-
-
 
 export const ZACARIAS_RUSSIAN_TANK_TRACK_VERTICES = new Float32Array([
 
@@ -431,8 +409,6 @@ export const ZACARIAS_RUSSIAN_TANK_TRACK_VERTICES = new Float32Array([
   1, -1.25, 0.25, 1,  0,  0,
   -1, -1.5, 0, -1,  0,  0,
   -1, -1.25, 0.25, -1,  0,  0,
-
-
 ]);
 
 
@@ -477,9 +453,6 @@ export const ZACARIAS_RUSSIAN_TANK_TRACK_INDICES = new Uint16Array([
   76, 77, 78,  77, 78, 79,
   80, 81, 82,  81, 82, 83,
   84, 85, 86,  85, 86, 87,
-
-  
-
 ]);
 
 
@@ -501,6 +474,4 @@ export var FONT_VERTICES = new Float32Array([
 
 /** Two counter-clockwise triangles: (0, 1, 2) and (0, 2, 3). */
 export const QUAD_INDICES = new Uint16Array([0, 1, 2, 0, 2, 3]);
-
-
 export const FONT_WH = 327;
