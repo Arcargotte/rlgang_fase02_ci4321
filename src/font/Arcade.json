@@ -5,1092 +5,637 @@
       "x": 0,
       "y": 0,
       "width": 0,
-      "height": 0,
-      "xoffset": 0,
-      "yoffset": 0,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 0
     },
     {
       "id": 33,
       "x": 178,
       "y": 175,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 34,
       "x": 178,
       "y": 306,
       "width": 26,
-      "height": 15,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 15
     },
     {
       "id": 35,
       "x": 178,
       "y": 245,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 36,
       "x": 48,
       "y": 168,
       "width": 21,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 37,
       "x": 285,
       "y": 35,
       "width": 30,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 14,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 38,
       "x": 285,
       "y": 157,
       "width": 26,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 31,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 39,
       "x": 316,
       "y": 183,
       "width": 11,
-      "height": 15,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 25,
-      "page": 0,
-      "chnl": 15
+      "height": 15
     },
     {
       "id": 40,
       "x": 48,
       "y": 98,
       "width": 21,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 41,
       "x": 48,
       "y": 133,
       "width": 21,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 42,
       "x": 48,
       "y": 203,
       "width": 17,
-      "height": 16,
-      "xoffset": 3,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 16
     },
     {
       "id": 43,
       "x": 285,
       "y": 61,
       "width": 30,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 14,
-      "xadvance": 33,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 44,
       "x": 48,
       "y": 220,
       "width": 17,
-      "height": 16,
-      "xoffset": 3,
-      "yoffset": 37,
-      "xadvance": 24,
-      "page": 0,
-      "chnl": 15
+      "height": 16
     },
     {
       "id": 45,
       "x": 70,
       "y": 315,
       "width": 26,
-      "height": 6,
-      "xoffset": -1,
-      "yoffset": 23,
-      "xadvance": 29,
-      "page": 0,
-      "chnl": 15
+      "height": 6
     },
     {
       "id": 46,
       "x": 48,
       "y": 307,
       "width": 12,
-      "height": 11,
-      "xoffset": 8,
-      "yoffset": 37,
-      "xadvance": 24,
-      "page": 0,
-      "chnl": 15
+      "height": 11
     },
     {
       "id": 47,
       "x": 285,
       "y": 0,
       "width": 30,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 48,
       "x": 250,
       "y": 57,
       "width": 30,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 33,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 49,
       "x": 250,
       "y": 92,
       "width": 30,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 33,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 50,
       "x": 0,
       "y": 235,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 51,
       "x": 0,
       "y": 270,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 52,
       "x": 70,
       "y": 0,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 53,
       "x": 70,
       "y": 35,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 54,
       "x": 70,
       "y": 70,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 55,
       "x": 70,
       "y": 105,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 56,
       "x": 70,
       "y": 140,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 57,
       "x": 70,
       "y": 175,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 58,
       "x": 316,
       "y": 157,
       "width": 11,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 14,
-      "xadvance": 15,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 59,
       "x": 316,
       "y": 127,
       "width": 11,
-      "height": 29,
-      "xoffset": -1,
-      "yoffset": 14,
-      "xadvance": 15,
-      "page": 0,
-      "chnl": 15
+      "height": 29
     },
     {
       "id": 61,
       "x": 0,
       "y": 305,
       "width": 26,
-      "height": 16,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 29,
-      "page": 0,
-      "chnl": 15
+      "height": 16
     },
     {
       "id": 63,
       "x": 250,
       "y": 267,
       "width": 30,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 64,
       "x": 178,
       "y": 210,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 65,
       "x": 106,
       "y": 0,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 66,
       "x": 106,
       "y": 35,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 67,
       "x": 106,
       "y": 70,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 68,
       "x": 106,
       "y": 105,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 69,
       "x": 106,
       "y": 140,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 70,
       "x": 106,
       "y": 175,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 71,
       "x": 106,
       "y": 210,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 72,
       "x": 106,
       "y": 245,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 73,
       "x": 250,
       "y": 162,
       "width": 30,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 74,
       "x": 106,
       "y": 280,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 75,
       "x": 142,
       "y": 0,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 76,
       "x": 142,
       "y": 35,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 77,
       "x": 142,
       "y": 70,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 78,
       "x": 142,
       "y": 105,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 79,
       "x": 142,
       "y": 140,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 80,
       "x": 142,
       "y": 175,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 81,
       "x": 142,
       "y": 210,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 82,
       "x": 142,
       "y": 245,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 83,
       "x": 142,
       "y": 280,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 84,
       "x": 250,
       "y": 197,
       "width": 30,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 85,
       "x": 178,
       "y": 0,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 86,
       "x": 178,
       "y": 35,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 87,
       "x": 178,
       "y": 70,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 88,
       "x": 178,
       "y": 105,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 89,
       "x": 250,
       "y": 232,
       "width": 30,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 90,
       "x": 178,
       "y": 140,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 91,
       "x": 48,
       "y": 237,
       "width": 16,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 22,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 93,
       "x": 48,
       "y": 272,
       "width": 16,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 24,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 94,
       "x": 0,
       "y": 65,
       "width": 39,
-      "height": 25,
-      "xoffset": 3,
-      "yoffset": -1,
-      "xadvance": 54,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 95,
       "x": 0,
       "y": 53,
       "width": 47,
-      "height": 11,
-      "xoffset": -1,
-      "yoffset": 44,
-      "xadvance": 54,
-      "page": 0,
-      "chnl": 15
+      "height": 11
     },
     {
       "id": 97,
       "x": 178,
       "y": 280,
       "width": 35,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 98,
       "x": 70,
       "y": 210,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 99,
       "x": 214,
       "y": 0,
       "width": 35,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 100,
       "x": 70,
       "y": 245,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 101,
       "x": 214,
       "y": 26,
       "width": 35,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 102,
       "x": 285,
       "y": 87,
       "width": 26,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 29,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 103,
       "x": 0,
       "y": 91,
       "width": 35,
-      "height": 35,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 35
     },
     {
       "id": 104,
       "x": 70,
       "y": 280,
       "width": 35,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 105,
       "x": 316,
       "y": 57,
       "width": 11,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 14,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 106,
       "x": 48,
       "y": 53,
       "width": 21,
-      "height": 44,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 24,
-      "page": 0,
-      "chnl": 15
+      "height": 44
     },
     {
       "id": 107,
       "x": 250,
       "y": 127,
       "width": 30,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 108,
       "x": 316,
       "y": 92,
       "width": 11,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 14,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 109,
       "x": 214,
       "y": 52,
       "width": 35,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 110,
       "x": 250,
       "y": 302,
       "width": 30,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 33,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 111,
       "x": 214,
       "y": 78,
       "width": 35,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 112,
       "x": 0,
       "y": 127,
       "width": 35,
-      "height": 35,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 35
     },
     {
       "id": 113,
       "x": 0,
       "y": 163,
       "width": 35,
-      "height": 35,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 35
     },
     {
       "id": 114,
       "x": 285,
       "y": 192,
       "width": 26,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 28,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 115,
       "x": 214,
       "y": 104,
       "width": 35,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 116,
       "x": 285,
       "y": 122,
       "width": 26,
-      "height": 34,
-      "xoffset": -1,
-      "yoffset": 9,
-      "xadvance": 28,
-      "page": 0,
-      "chnl": 15
+      "height": 34
     },
     {
       "id": 117,
       "x": 214,
       "y": 130,
       "width": 35,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 118,
       "x": 214,
       "y": 156,
       "width": 35,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 119,
       "x": 214,
       "y": 182,
       "width": 35,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 120,
       "x": 214,
       "y": 208,
       "width": 35,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 121,
       "x": 0,
       "y": 199,
       "width": 35,
-      "height": 35,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 35
     },
     {
       "id": 122,
       "x": 214,
       "y": 234,
       "width": 35,
-      "height": 25,
-      "xoffset": -1,
-      "yoffset": 18,
-      "xadvance": 38,
-      "page": 0,
-      "chnl": 15
+      "height": 25
     },
     {
       "id": 123,
       "x": 214,
       "y": 260,
       "width": 34,
-      "height": 56,
-      "xoffset": 3,
-      "yoffset": -1,
-      "xadvance": 54,
-      "page": 0,
-      "chnl": 15
+      "height": 56
     },
     {
       "id": 124,
       "x": 316,
       "y": 0,
       "width": 11,
-      "height": 56,
-      "xoffset": 17,
-      "yoffset": -1,
-      "xadvance": 54,
-      "page": 0,
-      "chnl": 15
+      "height": 56
     },
     {
       "id": 125,
       "x": 250,
       "y": 0,
       "width": 34,
-      "height": 56,
-      "xoffset": 3,
-      "yoffset": -1,
-      "xadvance": 54,
-      "page": 0,
-      "chnl": 15
+      "height": 56
     },
     {
       "id": 8470,
       "x": 0,
       "y": 0,
       "width": 69,
-      "height": 52,
-      "xoffset": -1,
-      "yoffset": 4,
-      "xadvance": 69,
-      "page": 0,
-      "chnl": 15
+      "height": 52
     }
   ]
 }
